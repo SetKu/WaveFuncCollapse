@@ -2,11 +2,11 @@
 ///
 /// Kept in the crate so that a seed means the same thing in every release.
 #[derive(Clone, Debug)]
-pub(crate) struct Random(u64);
+pub(crate) struct SplitMix64(u64);
 
-impl Random {
+impl SplitMix64 {
     pub fn new(seed: u64) -> Self {
-        Random(seed)
+        SplitMix64(seed)
     }
 
     pub fn next(&mut self) -> u64 {
@@ -45,7 +45,7 @@ mod tests {
 
     #[test]
     fn matches_the_published_sequence() {
-        let mut random = Random::new(0);
+        let mut random = SplitMix64::new(0);
         assert_eq!(random.next(), 0xE220_A839_7B1D_CDAF);
         assert_eq!(random.next(), 0x6E78_9E6A_A1B9_65F4);
         assert_eq!(random.next(), 0x06C4_5D18_8009_454F);
